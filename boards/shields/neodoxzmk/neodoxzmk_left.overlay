@@ -1,7 +1,19 @@
 #include "neodoxzmk.dtsi"
 
+// Left half rework: D1 (P0.03) is damaged and reads high, so its PCB trace is cut
+// and ROW3 is bodge-wired to D4. D4 is the XIAO's default I2C SDA, so I2C is off.
+&i2c1 {
+    status = "disabled";
+};
+
 // Outer to inner: COL6 .. COL1
 &kscan {
+    row-gpios
+        = <&xiao_d 3 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&xiao_d 2 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        , <&xiao_d 4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>   // ROW3: bodge wire to D4
+        , <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
+        ;
     col-gpios
         = <&gpio0 9 GPIO_ACTIVE_HIGH>   // COL6: wire moved to NFC1 (P0.09) on the left half
         , <&xiao_d 6 GPIO_ACTIVE_HIGH>
